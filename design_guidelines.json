@@ -1,0 +1,140 @@
+{
+  "theme": "dark",
+  "archetype": "Archetype 5 (Jewel & Luxury) mixed with Archetype 4 (Swiss High-Contrast)",
+  "emotional_tone": "Cinematic, sophisticated, technical, immersive, moody.",
+  "colors": {
+    "background": {
+      "base": "#050505",
+      "surface": "#0A0A0C",
+      "surface_elevated": "#121214"
+    },
+    "text": {
+      "primary": "#FAFAFA",
+      "secondary": "#A1A1AA",
+      "muted": "#71717A"
+    },
+    "border": {
+      "default": "#27272A",
+      "subtle": "#18181B",
+      "focus": "#F5A524"
+    },
+    "primary": {
+      "DEFAULT": "#F5A524",
+      "hover": "#D97706",
+      "glow": "rgba(245, 165, 36, 0.4)"
+    },
+    "status": {
+      "pending": "#71717A",
+      "running": "#3B82F6",
+      "success": "#10B981",
+      "error": "#EF4444"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Outfit, sans-serif",
+      "body": "IBM Plex Sans, sans-serif",
+      "mono": "JetBrains Mono, monospace",
+      "screenplay": "Courier Prime, Courier, monospace"
+    },
+    "rules": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-light tracking-tighter text-white",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight text-white",
+      "h3": "text-xl sm:text-2xl font-medium tracking-tight text-white",
+      "body": "text-base leading-relaxed text-zinc-300",
+      "small": "text-sm text-zinc-400",
+      "overline": "text-xs font-bold uppercase tracking-[0.2em] text-zinc-500",
+      "mono_text": "text-sm font-mono text-zinc-300 leading-relaxed"
+    }
+  },
+  "spacing_and_layout": {
+    "strategy": "Generous Spacing Philosophy with intense focus on density only in the Trace Panel.",
+    "container": "max-w-7xl mx-auto px-6 lg:px-12",
+    "section_gap": "py-24",
+    "bento_grid": "grid grid-cols-1 md:grid-cols-12 gap-8"
+  },
+  "components": {
+    "hero_input_section": {
+      "layout": "Centered or bold asymmetric block with large typography.",
+      "surface": "Glassmorphism: bg-white/5 backdrop-blur-2xl border border-white/10 rounded-2xl p-8",
+      "inputs": "Shadcn components heavily customized: transparent backgrounds, 1px solid borders, zero border-radius on inputs (sharp cinematic look) or subtle 4px. Focus state must glow amber."
+    },
+    "pipeline_visualizer": {
+      "layout": "Horizontal scrolling or wrapping flex container.",
+      "node": "Minimalist card: bg-zinc-950 border border-zinc-800 rounded-lg p-4 flex flex-col gap-2 min-w-[160px].",
+      "active_node": "Border turns primary (Amber), adds drop-shadow glow.",
+      "connector": "SVG line with moving gradient dash (Tracing Beam effect) connecting nodes."
+    },
+    "trace_debug_panel": {
+      "layout": "Sidebar or collapsible drawer. High density.",
+      "surface": "Solid bg-black border-l border-zinc-800 p-6",
+      "text": "JetBrains Mono, text-xs or text-sm. Use syntax highlighting colors (Green for strings, Amber for keys).",
+      "interaction": "Collapsible JSON nodes."
+    },
+    "screenplay_viewer": {
+      "layout": "Max-w-3xl mx-auto bg-[#FDFDFD] text-black p-12 shadow-2xl rounded-sm (mimicking physical paper in a dark environment).",
+      "typography": "Courier Prime, standard screenplay formatting (centered character names, indented dialogue)."
+    },
+    "storyboard_gallery": {
+      "layout": "Masonry or Grid layout. grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6.",
+      "card": "Aspect-video container, overflow-hidden. Image has subtle zoom on hover.",
+      "overlay": "Gradient overlay bottom to top, revealing scene text, prompt, and camera angle on hover."
+    },
+    "video_player": {
+      "layout": "16:9 aspect ratio container, max-w-5xl mx-auto.",
+      "surface": "bg-black border border-white/10 rounded-xl overflow-hidden shadow-2xl",
+      "controls": "Minimalist custom controls floating at bottom. Amber progress bar."
+    }
+  },
+  "motion": {
+    "transitions": "All state changes should use slow, ease-out transitions (duration 300ms to 500ms).",
+    "hover": "Subtle translate-y-1 on cards, text color brightens.",
+    "pipeline_beam": "Framer Motion pathLength animation for active pipeline steps."
+  },
+  "media": {
+    "hero_background": {
+      "url": "https://images.pexels.com/photos/6699772/pexels-photo-6699772.jpeg",
+      "description": "Abstract dark metallic texture for hero section background. Use with low opacity and black overlay."
+    },
+    "storyboard_scenes": [
+      {
+        "url": "https://images.unsplash.com/photo-1759926953901-468ce451805a",
+        "description": "Futuristic car in glowing red tunnel."
+      },
+      {
+        "url": "https://images.pexels.com/photos/17195067/pexels-photo-17195067.jpeg",
+        "description": "Urban alley with neon."
+      },
+      {
+        "url": "https://images.pexels.com/photos/7662478/pexels-photo-7662478.jpeg",
+        "description": "Futuristic woman astronaut."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1643637927024-675e624582e2",
+        "description": "City at night fog."
+      }
+    ],
+    "video_thumbnail": {
+      "url": "https://images.pexels.com/photos/4125611/pexels-photo-4125611.jpeg",
+      "description": "Indoors film set with neon lights, used as the video player placeholder frame."
+    },
+    "author_portrait": {
+      "url": "https://images.unsplash.com/photo-1709099317886-13dff6d5982d",
+      "description": "Filmmaker portrait for library or author tags."
+    }
+  },
+  "icons": {
+    "library": "lucide-react",
+    "instructions": "Use lucide-react for all UI icons. Keep stroke width to 1.5 for elegance."
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the color palette. Do NOT introduce new hues. Use Amber (#F5A524) for primary accents.",
+    "For the Multi-Agent Pipeline Visualizer, build a custom horizontal row of cards connected by a thin line. Animate the line with a moving gradient or Framer Motion when status is 'running'.",
+    "Ensure the Screenplay Viewer uses a light theme card (white/cream bg with black Courier text) inset within the dark UI to mimic a script page.",
+    "The Trace/Debug Panel should look like a terminal: black background, JetBrains Mono font, syntax highlighted JSON data.",
+    "Use data-testid attributes on all interactive elements (e.g., data-testid='generate-story-button', data-testid='pipeline-node-script-builder').",
+    "Use Lucide-React icons for UI elements.",
+    "Rely on Tailwind CSS + raw HTML structure for the cinematic layout over excessive Shadcn Card usage.",
+    "For the Storyboard Gallery, use the images provided in the media section and overlay prompt data beautifully."
+  ]
+}
