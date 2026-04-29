@@ -50,9 +50,20 @@ async def generate_scene_image(
     img = images[0]
     image_bytes = base64.b64decode(img["data"])
 
+    # Pick a correct extension based on magic bytes / mime_type.
+    mime = (img.get("mime_type") or "").lower()
+    if image_bytes[:3] == b"\xff\xd8\xff" or "jpeg" in mime or "jpg" in mime:
+        ext = "jpg"
+    elif image_bytes[:8] == b"\x89PNG\r\n\x1a\n" or "png" in mime:
+        ext = "png"
+    elif image_bytes[:4] == b"RIFF" and image_bytes[8:12] == b"WEBP":
+        ext = "webp"
+    else:
+        ext = "png"
+
     out_dir = storage_root / story_id
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / f"scene_{scene_id}.png"
+    out_path = out_dir / f"scene_{scene_id}.{ext}"
     out_path.write_bytes(image_bytes)
 
     latency_ms = int((time.time() - started) * 1000)
